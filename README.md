@@ -1,6 +1,6 @@
 # Synthetic vocal identity signals with paRsynth
 
-This repository holds code for a paper on creating synthetic vocal identity signals by sonifying character strings with the `paRsynth` and `soundgen` packages, and detecting identity information in the resulting synthetic vocalizations using a traditional bioacoustics tool. The repository holds manuscript drafts in the `drafts` folder, code (scripts and functions), as well as figures and accuracy results from our simulation experiments. 
+This repository holds code for a paper on creating synthetic vocal identity signals by sonifying character strings with the `paRsynth` and `soundgen` packages. We verified that our package worked as expected by using a computational pipeline to detect the social level at which we had originally encoded more identity information (the group or individual level). The repository holds scripts and functions as well results from our simulation experiments. 
 
 The manuscript associated with this repository is:
 <br />
@@ -38,7 +38,7 @@ The **`code`** directory holds the sub-directories and scripts described below. 
   
   4. `AccuracyPlots_EffectSize.Rmd`: We plotted the accuracy results from simulation experiments and calculated effect sizes for statistical inference about identity information detection performance. In this script we also made a figure of the accuracy value distributions and effect size results.
 
-  5. `AccuracyPlots_EffectSize_HPCC.Rmd`: We updated the `AccuracyPlots_EffectSize.Rmd` script to integrate the datafiles produced from the `Simulation_Experiments_HPCC.Rmd` and`Simulation_Experiments_HPCC_additional.Rmd` run on the HPCC. Updates occurred after code review of the initial script. We made changes to how datafiles were read into the script, to account for the new Batch naming conventions, and applied various checks to ensure that all iterations had the correct conditions and treatment combinations. This code removes any duplicated files or files with errors. Additionally, this script contains code to create a figure of density plots of accuracy values for only class sizes of 2 and 8, and onle 100 iterations per treatment combination for these conditions, which is used as Fig 6. in the manuscript. 
+  5. `AccuracyPlots_EffectSize_HPCC.Rmd`: We updated the `AccuracyPlots_EffectSize.Rmd` script to integrate the data files produced from the `Simulation_Experiments_HPCC.Rmd` and`Simulation_Experiments_HPCC_additional.Rmd` run on the HPCC. Updates occurred after code review of the initial script. We made changes to how data files were read into the script, to account for the new batch naming conventions, and applied various checks to ensure that all iterations had the correct conditions and treatment combinations. This code removes any duplicated files or files with errors. Additionally, this script contains code to create a figure of density plots of accuracy values for only class sizes of 2 and 8, and only 100 iterations per treatment combination for these conditions, which is used as Fig 6. in the manuscript. 
   
 The `./functions` directory holds:
 
