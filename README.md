@@ -1,18 +1,18 @@
 # Synthetic vocal identity signals with paRsynth
 
-This repository holds code for a paper on creating synthetic vocal identity signals by sonifying character strings with the [`paRsynth`](https://github.com/gsvidaurre/paRsynth) and [`soundgen`](https://cogsci.se/soundgen.html) packages, and detecting identity information in the resulting synthetic vocalizations using a traditional bioacoustics tool. The repository holds code (scripts and functions), as well as lightweight spreadsheets of results from our simulation experiments. 
+This repository holds code for a paper on creating synthetic vocal identity signals by sonifying character strings with the `paRsynth` and `soundgen` packages, and detecting identity information in the resulting synthetic vocalizations using a traditional bioacoustics tool. The repository holds manuscript drafts in the `drafts` folder, code (scripts and functions), as well as figures and accuracy results from our simulation experiments. 
 
 The manuscript associated with this repository is:
 <br />
 
-*Sonifying character strings into synthetic vocal identity signals and testing identity information detection*. Coppinger, B.A, Eckhardt, S.G., Cross, A.†, Samman, R.†, Juárez, G.A.†, Ferdinand, V.\*, Smith-Vidaurre, G.\*
+*Sonification of character strings into synthetic vocal identity signals*. Coppinger, B.A, Eckhardt, S.G., Cross, A.†, Samman, R.†, Juárez, G.A.†, Ferdinand, V.\*, Smith-Vidaurre, G.\*
 
 †equal contributions, \*co-senior authors
 <br />
 
-Below we describe the code and data directories and the files in each directory.
+Below we describe the code, figure, and data directory structures and file contents on the main branch, then the code review branch.
 
-The **`code`** directory holds the sub-directories and scripts described below. Across each of these files, we make scripts available as RMarkdown files that can be used to reproduce our results. We also make the knitted HTML reports associated with each RMarkdown document available. These knitted HTML reports document the results produced by this code on our local machines that were used to write the associated paper. While the HTML files will not render automatically in a browser, you can download them to your own computer and open them in any default Internet browser to see our narrative text together with our code and code output.
+The **`code`** directory holds the sub-directories and scripts described below. Across each of these files, we make scripts available as RMarkdown files that can be used to reproduce our results. We also make the knitted HTML reports associated with each RMarkdown document available. These knitted reports document the results produced by this code on our local machines that were used to write the associated paper.
 
 `./example_datasets`:
 
@@ -30,21 +30,25 @@ The **`code`** directory holds the sub-directories and scripts described below. 
   
 `./simulation_experiments`:
   
-  1. `Simulation_Experiments.Rmd`: We carried out simulation experiments to address how well the original identiy information encoded at two social levels can be detected using computational pipelines that rely on distance measurements with SPCC (audio) and the edit distance (character strings). We then used multidimensional scaling features generated per distance method to cluster calls back to their original classes at each social level. These experiments were performed over different information encoding treatments at the group and individual levels and signaling environment densities (numbers of groups and individuals in the simulated signaling environment). This script performs our simulation experiments over 10 iterations of each treatment combination.
+  1. `Simulation_Experiments.Rmd`: We carried out simulation experiments to address how well the original identiy information encoded at two social levels can be detected using computational pipelines that rely on distance measurements with SPCC (audio) and the edit distance (character strings). We then used multidimensional scaling features generated per distance method to cluster calls back to their original classes at each social level. These experiments were performed over different information encoding treatments at the group and individual levels and signaling environment densities (numbers of groups and individuals in the simulated signaling environment).
   
-  2. `Simulation_Experiments_HPCC.Rmd`: This RMarkdown file holds updates to `Simulation_Experiments.Rmd` that were made to perform 1000 iterations for each treatment combination on a high-performance computing cluster (HPCC). We did not produce an HTML file for this Rmd script because the code for the simulation experiment is overall the same aside from the number of iterations and resulting file names.
+  2. `Simulation_Experiments_HPCC.Rmd`: After code review, we updated the `Simulation_Experiments.Rmd` script to run 1000 iterations per treatment on Michigan State University's High Performance Computing Center (HPCC). Specifically, this code contains changes to pathing structures and file naming conventions. We ran 10 batches, each containing 100 iterations of every combination of information encoding treatment and signaling environment density. The code creating the audio files and performing the analysis pipeline has not changed.
   
-  3. `Simulation_Experiments_HPCC_additional.Rmd`: This script is a copy of `Simulation_Experiments_HPCC.Rmd` that was made in order to re-run specific treatment combinations on the supercomputer. We also did not knit an HTML file for this Rmd script.
+  3. `Simulation_Experiments_HPCC_additional.Rmd`: Some specific treatment combinations from batches run on the HPCC with the `Simulation_Experiments_HPCC.Rmd` code needed to be rerun for failing to complete in the requested timeframe or the with requested memory in initial work submissions. This version of the code to run simulation experiments on the HPCC allows for running specific, targeted treatment combinations through specification of 1 number of classes options and 1 group/individual information option. This required an update to how group and individual information proportions were calculated, allowing for each proportion to be calculated in a single treatment, instead of across treatments, as the original code did. The code creating the audio files and performing the analysis pipeline has not changed.
   
   4. `AccuracyPlots_EffectSize.Rmd`: We plotted the accuracy results from simulation experiments and calculated effect sizes for statistical inference about identity information detection performance. In this script we also made a figure of the accuracy value distributions and effect size results.
-  
-  5. `AccuracyPlots_EffectSize_HPCC.Rmd`: This script is a copy of `AccuracyPlots_EffectSize.Rmd` that makes the same figures, but from the results obtained across 1000 iterations of our simulation experiment. This script also contains detailed notes on which treatment combinations had to be removed from the original results from our simulation experiment, and then rerun on the supercomputer before producing final figures.  
+
+  5. `AccuracyPlots_EffectSize_HPCC.Rmd`: We updated the `AccuracyPlots_EffectSize.Rmd` script to integrate the datafiles produced from the `Simulation_Experiments_HPCC.Rmd` and`Simulation_Experiments_HPCC_additional.Rmd` run on the HPCC. Updates occurred after code review of the initial script. We made changes to how datafiles were read into the script, to account for the new Batch naming conventions, and applied various checks to ensure that all iterations had the correct conditions and treatment combinations. This code removes any duplicated files or files with errors. Additionally, this script contains code to create a figure of density plots of accuracy values for only class sizes of 2 and 8, and onle 100 iterations per treatment combination for these conditions, which is used as Fig 6. in the manuscript. 
   
 The `./functions` directory holds:
 
 1. `accuracy_score.R`: This is a function written to calculate the accuracy of predicting true class labels using k-means clustering. The function uses bipartite matching between original class labels and cluster labels to calculate all possible accuracy values for a given clustering solution.
 
-The **`simulation_results`** directory contains lightweight spreadsheets of accuracy values computed at the individual and group levels using spectrographic cross-correlation or the edit distance. Each spreadsheet in .csv format holds accuracy results computed across iterations for each treatment combination. The file name of each spreadsheet indicates the unique treatment combination (the number of classes and the amount of group information), as well as the batch indicating the unique run number on the supercomputer. Each row of the spreadsheet contains results from 1 iteration. These spreadsheets can be used as input in the script `./code/simulation_experiments/AccuracyPlots_EffectSize.Rmd`. Each spreadsheet contains the following columns and information:
+The overall **`figures`** directory holds separate nested directories per figure. Supplementary figures are held inside of the nested directory `supplementary_figures`. Each sub-directory per figure contains plots written out directly from R, as well as vector graphics (SVG) files that we used to arrange composite figures in Inkscape. 
+
+The **`Presentations`** folder holds the folders `Code` and `Figures`, each of which contains scripts and image files used to generate results and figures for conference presentations. Code in this folder has not undergone manuscript-level code review and is included for the purpose of reproducing presentation figures only.
+
+The **`simulation_results`** directory contains lightweight spreadsheets of accuracy values computed at the individual and group levels using spectrographic cross-correlation or the edit distance. Each spreadsheet in .csv format holds accuracy results computed across iterations for each treatment combination. The file name of each spreadsheet indicates the unique treatment combination (the number of classes and the amount of group information) and the batch in which results were generated in on the supercomputer. Each row of the spreadsheet contains results from 1 iteration. These spreadsheets can be used as input in the script `./code/simulation_experiments/AccuracyPlots_EffectSize.Rmd`. Each spreadsheet contains the following columns and information:
 
 - `n_groups, n_individuals, n_calls_per_level`: The number of simulated groups, individuals within groups, and synthetic vocalizations used at each level (group or individual). Together, these parameters represent the number of classes that was manipulated to simulate less or more crowded signaling environments. These manipulations were symmetric across social levels.
 
@@ -52,7 +56,7 @@ The **`simulation_results`** directory contains lightweight spreadsheets of accu
 
 - `individual_information`: The number of characters allocated to group membership information in each character string.
 
-- `iteration`: A unique numeric identifier for the iteration of each experimental treatment combination.
+- `iteration`: A unique numeric identifier for the iteration of each experimental treatment combination per run batch.
 
 - `group_information_proportion`: The proportion of characters allocated to group membership information relative to the length of the identity information encoding section within each character string.
 
@@ -67,3 +71,5 @@ The **`simulation_results`** directory contains lightweight spreadsheets of accu
 - `accuracy_mean_edit_individual`: The individual-level accuracy value obtained using the edit distance (analysis of character strings). This value was obtained by computing the maximum accuracy at the individual level within groups through bipartite matching, then taking the mean of these accuracy values across groups. 
 
 - `notes`: This column contains notes from different steps of the computational pipeline used to compute accuracy for each treatment combination. These notes were intended to capture information on how SPCC and edit distance matrices were modified prior to clustering analyses. Notes from different steps were separated using a semi-colon. Treatment combinations that did not have any modifications to SPCC or edit distance matrices should contain the pattern `; ;`.
+
+The **`code-review`** branch holds copies of the scripts associated with this manuscript that underwent two rounds of code review: one by the lead author of each script, and then a second round by another member of the co-authorship team. See the README file on this branch for more information about how code review was conducted. The first round of code review has been finalized, and the second round of co-review by co-authors is nearly done.

@@ -101,7 +101,7 @@ Initialize working directories for data on your local machine.
 path <- "C:/Users/britt/Desktop" # Brittany's path
 
 # Initialize a path for the local GitHub repo for this manuscript, for saving final figures here
-git_path <- "C:/Users/britt/Documents/GitHub/paRsynth-methods-paper-internal/figures" # Britt's path
+git_path <- "C:/Users/britt/Documents/GitHub/paRsynth-methods-paper/figures" # Britt's path
 # git_path <- file.path("/Users/gsvidaurre/Desktop/GitHub_repos") # Grace's path
 
 ```

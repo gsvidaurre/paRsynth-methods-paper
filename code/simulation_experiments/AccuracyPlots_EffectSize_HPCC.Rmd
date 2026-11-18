@@ -1,5 +1,5 @@
 ---
-title: <center style="font-size:30px;font-style:normal;color:#0E0E7D;">Accuracy figure and effect size calculations</center>
+title: <center style="font-size:30px;font-style:normal;color:#0E0E7D;">Accuracy figure and effect size calculations (HPCC)</center>
 author: |
   <br />
   <center style="font-style:normal;">
@@ -44,7 +44,7 @@ font-size: 16pt;
 
 In part 1, the code creates a figure (Fig 5 in manuscript) that visualizes accuracy scores. This figure uses output from the script "Simulation_Experiments" to create a data frame which is used to create plots of average accuracy by group information proportions and social class treatment for each social information level (individual and group). This plot averages over 10 iterations performed in "Simulation_Experiments" to calculate averages and 95% confidence intervals.
 
-In part 2, this code calculates Cliff's Delta Effect Size for Group vs Individual Information level accuracy measures across all Social Environment by Group Information Proportion by Method conditions. Before calculating these effect sizes, we check the distribution of our accuracy measures. They are not normally distributed, so we opt to calculate Cliff's Delta as the effect size. This code saves the data table with all the Cliff's Delta values, 95% Confidence Intervals and effect size magnitudes. Magnitude is assessed through the effsize package, which uses thresholds provided in Romano, 2006. (|d|<0.147 "negligible", |d|<0.33 "small", |d|<0.474 "medium", otherwise "large"). These values are included in the supplemental table in the manuscript. Finally, we create density plots to visualize effect size measures to create main and supplemental figures for the manuscript. 
+In part 2, this code calculates Cliff's Delta Effect Size for Group vs Individual Information level accuracy measures across all Social Environment by Group Information Proportion by Method conditions. Before calculating these effect sizes, we check the distribution of our accuracy measures. They are not normally distributed, so we opt to calculate Cliff's Delta as the effect size. This code saves the data table with all the Cliff's Delta values, 95% Confidence Intervals and effect size magnitudes. Magnitude is assessed through the effsize package, which uses thresholds provided in Romano, 2006. (|d|<0.147 "negligible", |d|<0.33 "small", |d|<0.474 "medium", otherwise "large"). These values are included in the table in the manuscript. Finally, we create density plots to visualize effect size measures to create a main figures for the manuscript. 
 
 ```{r setup, include = FALSE}
 
@@ -102,8 +102,8 @@ path <- "/Users/gsvidaurre/Desktop" # Grace's path
 # path <- "C:/Users/britt/Desktop/paRsynth_methods_synthetic_dataset" #Brittany's path
 
 # Initialize a path for the local GitHub repo for this manuscript
-# git_path <- "C:/Users/britt/Documents/GitHub/paRsynth-methods-paper-internal/figures" # Britt's path
-git_path <- file.path("/Users/gsvidaurre/Desktop/GitHub_repos/paRsynth-methods-paper-internal") # Grace's path
+# git_path <- "C:/Users/britt/Documents/GitHub/paRsynth-methods-paper/figures" # Britt's path
+git_path <- file.path("/Users/gsvidaurre/Desktop/GitHub_repos/paRsynth-methods-paper") # Grace's path
 ###################################################################################
 
 ```
@@ -159,7 +159,7 @@ glimpse(res)
 
 In the following code, we apply various checks after running treatment combination iterations on the supercomputer, to make sure all iterations had the correct conditions and each treatment combination has the correct.  
 
-Here are a list of the files I removed from the data folder, with the reason. 
+Here are a list of the files Brittany removed from the data folder, followed with information about the reason for removal. 
 
 Accuracy_classes-8_groupInfo-2Batch02.2.csv - removed because information proportion was calculated incorrectly.
 
@@ -603,7 +603,7 @@ res_summ_acc <- res %>%
 
 # There should be 4 social conditions * 4 information encoding conditions * 2 accuracy methods * 2 social levels in rows, or 64 rows, looks good
 glimpse(res_summ_acc)
-# view(res_summ_acc)
+# View(res_summ_acc)
 
 # The levels for the social condition treatment column looks good
 levels(res_summ_acc$n_groups)
@@ -1054,7 +1054,7 @@ ggsave(filename = file.path(figure_path, "Fig_6", "AccuracyDensityPlots_EffectSi
 
 ```
 
-Make a supplementary figures of all classes for edit distance and SPCC only.
+Make another figure of all classes for edit distance and SPCC only.
 ```{r}
 
 res_density_values <- res %>%
