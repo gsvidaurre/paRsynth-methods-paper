@@ -5,14 +5,14 @@ This repository holds code for a paper on creating synthetic vocal identity sign
 The manuscript associated with this repository is:
 <br />
 
-*Sonification of character strings into synthetic vocal identity signals*. Coppinger, B.A, Eckhardt, S.G., Cross, A.†, Samman, R.†, Juárez, G.A.†, Ferdinand, V.\*, Smith-Vidaurre, G.\*
+*Sonification of character strings into synthetic vocal identity signals*. Brittany A. Coppinger, Summer G. Eckhardt, Arlena Cross\†, Raneem Samman\†, G. Alexandra Juárez\†, Vanessa Ferdinand\*, and Grace Smith-Vidaurre\*
 
 †equal contributions, \*co-senior authors
 <br />
 
-Below we describe the code, figure, and data directory structures and file contents on the main branch, then the code review branch.
+Below we describe the code, figure, and data directory structures and file contents on the main branch, then our code review process.
 
-The **`code`** directory holds the sub-directories and scripts described below. Across each of these files, we make scripts available as RMarkdown files that can be used to reproduce our results. We also make the knitted HTML reports associated with each RMarkdown document available. These knitted reports document the results produced by this code on our local machines that were used to write the associated paper.
+The **`code`** directory holds the sub-directories and scripts described below. Across each of these files, we make scripts available as RMarkdown files that can be used to reproduce our results. We also make the knitted HTML reports associated with most RMarkdown documents available. These knitted reports document the results produced by this code on our local machines that were used to write the associated paper.
 
 `./example_datasets`:
 
@@ -34,7 +34,7 @@ The **`code`** directory holds the sub-directories and scripts described below. 
   
   2. `Simulation_Experiments_HPCC.Rmd`: After code review, we updated the `Simulation_Experiments.Rmd` script to run 1000 iterations per treatment on Michigan State University's High Performance Computing Center (HPCC). Specifically, this code contains changes to pathing structures and file naming conventions. We ran 10 batches, each containing 100 iterations of every combination of information encoding treatment and signaling environment density. The code creating the audio files and performing the analysis pipeline has not changed.
   
-  3. `Simulation_Experiments_HPCC_additional.Rmd`: Some specific treatment combinations from batches run on the HPCC with the `Simulation_Experiments_HPCC.Rmd` code needed to be rerun for failing to complete in the requested timeframe or the with requested memory in initial work submissions. This version of the code to run simulation experiments on the HPCC allows for running specific, targeted treatment combinations through specification of 1 number of classes options and 1 group/individual information option. This required an update to how group and individual information proportions were calculated, allowing for each proportion to be calculated in a single treatment, instead of across treatments, as the original code did. The code creating the audio files and performing the analysis pipeline has not changed.
+  3. `Simulation_Experiments_HPCC_additional.Rmd`: Some specific treatment combinations from batches run on the HPCC with the `Simulation_Experiments_HPCC.Rmd` code needed to be rerun because they failed to complete in the requested timeframe or with the requested memory during initial submissions. This version of the code to run simulation experiments on the HPCC allows for running specific, targeted treatment combinations through specification of 1 number of classes options and 1 group/individual information option. This required an update to how group and individual information proportions were calculated, allowing for each proportion to be calculated in a single treatment, instead of across treatments, as the original code did. The code creating the audio files and performing the analysis pipeline has not changed.
   
   4. `AccuracyPlots_EffectSize.Rmd`: We plotted the accuracy results from simulation experiments and calculated effect sizes for statistical inference about identity information detection performance. In this script we also made a figure of the accuracy value distributions and effect size results.
 
@@ -72,4 +72,4 @@ The **`simulation_results`** directory contains lightweight spreadsheets of accu
 
 - `notes`: This column contains notes from different steps of the computational pipeline used to compute accuracy for each treatment combination. These notes were intended to capture information on how SPCC and edit distance matrices were modified prior to clustering analyses. Notes from different steps were separated using a semi-colon. Treatment combinations that did not have any modifications to SPCC or edit distance matrices should contain the pattern `; ;`.
 
-The **`code-review`** branch holds copies of the scripts associated with this manuscript that underwent two rounds of code review: one by the lead author of each script, and then a second round by another member of the co-authorship team. See the README file on this branch for more information about how code review was conducted. The first round of code review has been finalized, and the second round of co-review by co-authors has also been completed.
+Our code review process was completed using an internal version of a repository for this paper. We performed code review on a separate branch that held copies of scripts that underwent two rounds of code review: one by the lead author of each script, and then a second round by another member of the co-authorship team. Code review was finalized prior to performing simulation experiments on the supercomputer.
