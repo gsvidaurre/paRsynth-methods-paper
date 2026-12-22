@@ -9,9 +9,8 @@ date-released: '2026-12-22'
 repository-code: https://github.com/gsvidaurre/paRsynth-methods-paper
 license: MIT
 preferred-citation:
-  type: article
-  title: "Sonification of character strings into synthetic vocal identity signals"
-  status: "Accepted"
+  type: software
+  title: "paRsynth-methods-paper: Code and data accompanying 'Sonification of character strings into synthetic vocal identity signals'"
   year: 2026
   authors:
     - family-names: "Last"
