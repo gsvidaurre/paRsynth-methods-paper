@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite both the
+  archived code and the paper."
+type: software
+title: "paRsynth-methods-paper"
+version: "1.0.0"
+doi: 10.5281/zenodo.25510515
+date-released: '2026-12-22'
+repository-code: https://github.com/gsvidaurre/paRsynth-methods-paper
+license: MIT
+preferred-citation:
+  type: article
+  title: "Sonification of character strings into synthetic vocal identity signals"
+  status: "Accepted"
+  year: 2026
+  authors:
+    - family-names: "Last"
+      given-names: "First"
+    - given-names: Brittany A.
+      family-names: Coppiner
+    - given-names: Summer G.
+      family-names: Eckhardt
+    - given-names: Arlena
+      family-names: Cross
+    - given-names: Raneem
+      family-names: Samman
+    - given-names: G. Alexandra
+      family-names: Juárez
+    - given-names: Vanessa
+      family-names: Ferdinand
+    - given-names: Grace
+      family-names: Smith-Vidaurre
+
+
+
