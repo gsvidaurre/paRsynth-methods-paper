@@ -13,10 +13,8 @@ preferred-citation:
   title: "paRsynth-methods-paper: Code and data accompanying 'Sonification of character strings into synthetic vocal identity signals'"
   year: 2026
   authors:
-    - family-names: "Last"
-      given-names: "First"
     - given-names: Brittany A.
-      family-names: Coppiner
+      family-names: Coppinger
     - given-names: Summer G.
       family-names: Eckhardt
     - given-names: Arlena
