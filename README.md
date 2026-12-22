@@ -2,6 +2,8 @@
 
 This repository holds code for a paper on creating synthetic vocal identity signals by sonifying character strings with the `paRsynth` and `soundgen` packages. We verified that our package worked as expected by using a computational pipeline to detect the social level at which we had originally encoded more identity information (the group or individual level). The repository holds scripts and functions as well results from our simulation experiments. 
 
+[![DOI](https://zenodo.org/badge/github/1050664248.svg)](https://doi.org/10.5281/zenodo.25510515)
+
 The manuscript associated with this repository is:
 <br />
 
