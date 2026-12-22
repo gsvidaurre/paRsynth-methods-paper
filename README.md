@@ -6,6 +6,7 @@ This repository holds code for a paper on creating synthetic vocal identity sign
 
 To cite this repository, please cite both the repository (click the button to Cite this repository in the About section), as well as the associated paper:
 <br />
+
 Coppinger, B. A., Eckhardt, S. G., Cross, A.<sup>†</sup>, Samman, R.<sup>†</sup>, Juárez, G. A.<sup>†</sup>, Ferdinand, V.\*, & Smith-Vidaurre, G\*. (2026). Sonification of character strings into synthetic vocal identity signals
 
 †equal contributions, \*co-senior authors
