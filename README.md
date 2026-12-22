@@ -4,10 +4,9 @@ This repository holds code for a paper on creating synthetic vocal identity sign
 
 [![DOI](https://zenodo.org/badge/github/1050664248.svg)](https://doi.org/10.5281/zenodo.25510515)
 
-The manuscript associated with this repository is:
+To cite this repository, please cite both the repository (click the button to Cite this repository in the About section), as well as the associated paper:
 <br />
-
-*Sonification of character strings into synthetic vocal identity signals*. Brittany A. Coppinger, Summer G. Eckhardt, Arlena Cross<sup>†</sup>, Raneem Samman<sup>†</sup>, G. Alexandra Juárez<sup>†</sup>, Vanessa Ferdinand\*, and Grace Smith-Vidaurre\*
+Coppinger, B. A., Eckhardt, S. G., Cross, A.<sup>†</sup>, Samman, R.<sup>†</sup>, Juárez, G. A.<sup>†</sup>, Ferdinand, V.\*, & Smith-Vidaurre, G\*. (2026). Sonification of character strings into synthetic vocal identity signals
 
 †equal contributions, \*co-senior authors
 <br />
