@@ -5,7 +5,7 @@ This repository holds code for a paper on creating synthetic vocal identity sign
 The manuscript associated with this repository is:
 <br />
 
-*Sonification of character strings into synthetic vocal identity signals*. Brittany A. Coppinger, Summer G. Eckhardt, Arlena Cross\†, Raneem Samman\†, G. Alexandra Juárez\†, Vanessa Ferdinand\*, and Grace Smith-Vidaurre\*
+*Sonification of character strings into synthetic vocal identity signals*. Brittany A. Coppinger, Summer G. Eckhardt, Arlena Cross^†^, Raneem Samman\†, G. Alexandra Juárez\†, Vanessa Ferdinand\*, and Grace Smith-Vidaurre\*
 
 †equal contributions, \*co-senior authors
 <br />
